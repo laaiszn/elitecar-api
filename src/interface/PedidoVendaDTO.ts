@@ -2,7 +2,7 @@ export interface PedidoVendaDTO {
     idPedidoVenda?: number,
     idCliente: number,
     idCarro: number,
-    dataVenda: string,
-    valorVenda: number,
+    dataPedido: string,
+    valorPedido: number,
     situacao?: boolean
 }
