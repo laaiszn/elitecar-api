@@ -117,6 +117,99 @@ class PedidoVenda {
       return false;
     }
   }
+  static async listarPedidosVenda(): Promise<Array<PedidoVendaDTO> | null> {
+    try {
+      const listaDePedidos: Array<PedidoVendaDTO> = [];
+
+      const querySelectPedidos = `
+            SELECT
+                pv.id_pedido,
+                pv.id_cliente,
+                c.nome AS nome_cliente,
+                pv.id_carro,
+                ca.marca AS marca_carro,
+                ca.modelo AS modelo_carro,
+                pv.data_pedido,
+                pv.valor_pedido,
+                pv.situacao
+            FROM pedidos_venda pv
+            JOIN clientes c ON pv.id_cliente = c.id_cliente
+            JOIN carros ca ON pv.id_carro = ca.id_carro
+            WHERE pv.situacao = TRUE;
+        `;
+
+      const respostaBD = await database.query(querySelectPedidos);
+
+      respostaBD.rows.forEach((pedidoBD) => {
+        const dto: PedidoVendaDTO = {
+          idPedidoVenda: pedidoBD.id_pedido,
+          idCliente: pedidoBD.id_cliente,
+          nomeCliente: pedidoBD.nome_cliente,
+          idCarro: pedidoBD.id_carro,
+          marcaCarro: pedidoBD.marca_carro,
+          modeloCarro: pedidoBD.modelo_carro,
+          dataPedido: pedidoBD.data_pedido,
+          valorPedido: pedidoBD.valor_pedido,
+          situacao: pedidoBD.situacao,
+        };
+
+        listaDePedidos.push(dto);
+      });
+
+      return listaDePedidos;
+    } catch (error) {
+      console.error(`Erro na consulta com o banco de dados.`, error);
+      return null;
+    }
+  }
+
+  static async listarPedidoVenda(
+    idPedido: number
+  ): Promise<PedidoVendaDTO | null> {
+    try {
+      const pedidoVenda: PedidoVendaDTO | null = null;
+
+      const querySelectPedidos = `
+            SELECT
+                pv.id_pedido,
+                pv.id_cliente,
+                c.nome AS nome_cliente,
+                pv.id_carro,
+                ca.marca AS marca_carro,
+                ca.modelo AS modelo_carro,
+                pv.data_pedido,
+                pv.valor_pedido,
+                pv.situacao
+            FROM pedidos_venda pv
+            JOIN clientes c ON pv.id_cliente = c.id_cliente
+            JOIN carros ca ON pv.id_carro = ca.id_carro
+            WHERE pv.id_pedido = $1;
+        `;
+
+      const respostaBD = await database.query(querySelectPedidos, [idPedido]);
+
+      respostaBD.rows.forEach((pedidoBD) => {
+        const dto: PedidoVendaDTO = {
+          idPedidoVenda: pedidoBD.id_pedido,
+          idCliente: pedidoBD.id_cliente,
+          nomeCliente: pedidoBD.nome_cliente,
+          idCarro: pedidoBD.id_carro,
+          marcaCarro: pedidoBD.marca_carro,
+          modeloCarro: pedidoBD.modelo_carro,
+          dataPedido: pedidoBD.data_pedido,
+          valorPedido: pedidoBD.valor_pedido,
+          situacao: pedidoBD.situacao,
+        };
+
+        return dto;
+      });
+
+      return pedidoVenda;
+    } catch (error) {
+      console.error(`Erro na consulta com o banco de dados. ${error}`);
+      return null;
+    }
+  }
 }
 
 export default PedidoVenda;

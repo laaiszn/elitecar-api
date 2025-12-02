@@ -4,6 +4,8 @@ import ClienteController from "./controller/ClienteController.js";
 import Cliente from "./model/Cliente.js";
 import PedidoVenda from "./model/PedidoVenda.js";
 import PedidoVendaController from "./controller/PedidoVendaController.js";
+import Carro from "./model/Carro.js";
+import CarroController from "./controller/CarroController.js";
 
 const router = Router();
 
@@ -17,7 +19,10 @@ router.post("/api/clientes", ClienteController.criar);
 router.get("/api/clientes/:idCliente", ClienteController.cliente);
 router.put("/api/clientes/remover/:idCliente", ClienteController.remover);
 
+router.get("/api/carros", CarroController.listarCarros);
+
 router.post("/api/pedidovenda", PedidoVendaController.criarPedido);
 router.put("/api/pedidovenda/remover/:idPedido", PedidoVendaController.remover);
+router.get("/api/pedidovenda", PedidoVendaController.todos);
 
 export { router };
